@@ -25,8 +25,8 @@ use crate::{ciphersuite::SignaturePublicKey, credentials::Credential};
     TlsSize,
 )]
 pub struct ExternalSender {
-    signature_key: SignaturePublicKey,
-    credential: Credential,
+    pub signature_key: SignaturePublicKey,
+    pub credential: Credential,
 }
 
 impl ExternalSender {
@@ -68,7 +68,7 @@ pub type ExternalSendersExtension = Vec<ExternalSender>;
     TlsDeserializeBytes,
     TlsSize,
 )]
-pub struct SenderExtensionIndex(u32);
+pub struct SenderExtensionIndex(pub u32);
 
 impl SenderExtensionIndex {
     /// Creates a new `SenderExtensionIndex` instance.

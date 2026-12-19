@@ -33,16 +33,26 @@ use tls_codec::{Deserialize as TlsDeserializeTrait, Serialize as TlsSerializeTra
 /// ```
 #[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 pub struct PublicMessageIn {
-    pub(crate) content: FramedContentIn,
-    pub(crate) auth: FramedContentAuthData,
-    pub(crate) membership_tag: Option<MembershipTag>,
+    pub content: FramedContentIn,
+    pub auth: FramedContentAuthData,
+    pub membership_tag: Option<MembershipTag>,
 }
 
-#[cfg(any(test, feature = "test-utils"))]
 impl PublicMessageIn {
-    pub(crate) fn content(&self) -> &crate::framing::mls_content_in::FramedContentBodyIn {
+    /// Retrieve the additional authenticated data (AAD) from the [`PrivateMessageIn`].
+    ///
+    /// NOTE: This AAD is unverified.
+    pub fn aad(&self) -> &[u8] {
+        &self.content.authenticated_data.as_slice()
+    }
+
+    /// Returns the content of the message.
+    /// 
+    /// NOTE: This content is unverified.
+    pub fn content(&self) -> &crate::framing::mls_content_in::FramedContentBodyIn {
         &self.content.body
     }
+
 }
 
 #[cfg(test)]
@@ -239,7 +249,7 @@ impl PublicMessageIn {
     }
 
     /// Get the [`MembershipTag`].
-    pub(crate) fn membership_tag(&self) -> Option<&MembershipTag> {
+    pub fn membership_tag(&self) -> Option<&MembershipTag> {
         self.membership_tag.as_ref()
     }
 

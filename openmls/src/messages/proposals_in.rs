@@ -161,7 +161,7 @@ impl ProposalIn {
     TlsSize,
 )]
 pub struct AddProposalIn {
-    key_package: KeyPackageIn,
+    pub key_package: KeyPackageIn,
 }
 
 impl AddProposalIn {
@@ -213,7 +213,7 @@ impl AddProposalIn {
     TlsSize,
 )]
 pub struct UpdateProposalIn {
-    leaf_node: LeafNodeIn,
+    pub leaf_node: LeafNodeIn,
 }
 
 impl UpdateProposalIn {
@@ -474,7 +474,7 @@ impl From<crate::messages::proposals::ProposalOrRef> for ProposalOrRefIn {
     TlsSize,
 )]
 pub struct GroupContextExtensionProposalIn {
-    extensions_tbv: Extensions<AnyObject>,
+    pub extensions_tbv: Extensions<AnyObject>,
 }
 
 impl GroupContextExtensionProposalIn {
